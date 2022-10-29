@@ -7,7 +7,7 @@ The "Mod Expansion" extends certain file formats used by the game to include ext
 
 By default the expansion isn't activated, `EnableModExpansion` must be set to True inside the re4_tweaks INI to enable it first.
 
-- Mod developers can include an INI override file with their mod data, to help ensure the expansion (or any other re4_tweaks features) will be enabled on the users game, see the "overrides_info.txt" file for more info.
+- Mod developers can include an INI override file with their mod data, to help ensure the expansion (or any other re4_tweaks features) will be enabled on the users game, see the "INI Overrides" section below for more info.
 
 Right now only two formats have been extended, the ESL spawn lists, and ETS model files.
 
@@ -70,3 +70,13 @@ Will load the savegame from the given slot number, slot number is based on the n
 - **-gamedir XXX** (or **-g XX**)
 Allows overriding the `BIO4` path that the game would normally load data from, so eg. you could keep different versions of your BIO4 folders next to each other, and share the same `Bin32` contents (bio4.exe / re4_tweaks DLL & settings / etc) between them.
 Can either specify a single folder name to load from a folder next to where BIO4 is located (eg. `BIO4_HD`), or a full folder path can be specified instead (eg. `C:\Games\RE4HD\BIO4`)
+
+## INI Overrides
+All re4_tweaks settings can be configured in a separate mod-specific "INI override" file, allowing mod authors to override any of the users settings.
+
+These overrides can come in useful if you're creating a mod that depends on a certain re4_tweaks feature to always be enabled (or vice-versa, where a feature has to be disabled for the mod to work properly)
+
+In that case you can ship a `Bin32\re4_tweaks\setting_overrides\MyCoolMod.ini` with your mod that includes the setting values you require, preferably named after your mod itself.
+- Recommend including the full folder structure with your mod, `Bin32 -> re4_tweaks -> setting_overrides`, only the folders themselves & your override INI are needed.
+
+Any settings in your override-INI will always override the users saved INI file, so please make sure to only include settings that your mod actually requires! (in other words, try to keep your override-INI trimmed down to the minimum settings needed)
