@@ -80,3 +80,6 @@ In that case you can ship a `Bin32\re4_tweaks\setting_overrides\MyCoolMod.ini` w
 - Recommend including the full folder structure with your mod, `Bin32 -> re4_tweaks -> setting_overrides`, only the folders themselves & your override INI are needed.
 
 Any settings in your override-INI will always override the users saved INI file, so please make sure to only include settings that your mod actually requires! (in other words, try to keep your override-INI trimmed down to the minimum settings needed)
+
+In case of user troubles with your mod, the `dinput8.log` file can be used to verify whether your override file has been loaded in for the user, eg. you should see a line such as:
+>Reading settings from: "C:\Program Files (x86)\Steam\steamapps\common\Resident Evil 4\Bin32\re4_tweaks\setting_overrides\MyCoolMod.ini"
