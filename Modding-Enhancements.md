@@ -32,9 +32,11 @@ re4_tweaks allows those 12 bytes to be used properly, and can also optionally al
 
 Unfortunately some ETS entries included with the vanilla game already have (unused) data inside those 12 bytes for some reason, which break many things if activated, so **re4_tweaks will require a flag value of `0x40` to be set at offset `0x3` into the ETS entry first**, in order to confirm that the scale values were updated by the modder.
 
-With the flag configured, re4_tweaks will read the scale from 0x4 - 0xF as a normal Vec3f, like other scale values in the game (3 seperate floats for x / y / z scale), and apply the scale to both visual & collision model.
+(However, since most ETS mod tools don't currently support our flag, you can skip the flag check by enabling the `ForceETSApplyScale` INI setting inside your override INI - make sure to remove those broken vanilla ETS scale values in your mod though!)
 
-In case collision scale needs to be set seperately to a different value, a "short mode" can be enabled, which splits the 12 bytes into two 6-byte scalars, that work the same as the ESL scalars above (ie. as percentages)
+With the flag configured (or INI setting enabled), re4_tweaks will read the scale from 0x4 - 0xF as a normal Vec3f, like other scale values in the game (3 seperate floats for x / y / z scale), and apply the scale to both visual & collision model.
+
+In case collision scale needs to be set separately to a different value, a "short mode" can be enabled, which splits the 12 bytes into two 6-byte scalars, that work the same as the ESL scalars above (ie. as percentages)
 
 To enable this "short mode", the byte at 0x3 into the ETS entry must have `0x80` added to it (along with the `0x40` flag to activate scaling, so `0x80 + 0x40` = flag should be `0xC0`)
 
