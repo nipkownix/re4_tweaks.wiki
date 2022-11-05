@@ -42,7 +42,7 @@ To enable this "short mode", the byte at 0x3 into the ETS entry must have `0x80`
 
 - _**Flags**_ are read as **uint8_t** at offset **0x3** (set to `0x40` to activate ETS scaling, or `0xC0` to activate "short mode")
 
-With ETS[0x3] set to 0x40:
+With ETS[0x3] set to 0x40 (or `ForceETSApplyScale` enabled):
 - _**Scale**_ is read as **Vec3f** (X/Y/Z floats) from offset **0x4 - 0xF** (inclusive)
 
 With ETS[0x3] set to 0xC0:
