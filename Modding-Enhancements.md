@@ -73,6 +73,15 @@ Will load the savegame from the given slot number, slot number is based on the n
 Allows overriding the `BIO4` path that the game would normally load data from, so eg. you could keep different versions of your BIO4 folders next to each other, and share the same `Bin32` contents (bio4.exe / re4_tweaks DLL & settings / etc) between them.
 Can either specify a single folder name to load from a folder next to where BIO4 is located (eg. `BIO4_HD`), or a full folder path can be specified instead (eg. `C:\Games\RE4HD\BIO4`)
 
+## Model Precaching
+The game only seems to partly load in models during the actual "Loading.." screen, it's not until the models become actually visible on screen that the model will finish being loaded (maybe only actually uploads the models/textures to GPU once it's on screen)
+
+Unfortunately this can cause framerate hitches in the game if many newly-seen models become visible at the same moment, this doesn't really ever happen in the vanilla game (besides maybe 1 occurrence), but some modders have ran into this issue many times already.
+
+Fortunately we've been able to create a `PrecacheModels` option in re4_tweaks, which can just force the game to treat all models on the stage as being visible on-screen, for just a few ticks after the level loads in (then the precaching will be disabled) - this seems to help fix the stutter problem with no known drawbacks from it.
+
+- To enable simply set `PrecacheModels = true` in the re4_tweaks INI, or add that to your INI override file inside the `[FRAME RATE]` section.
+
 ## INI Overrides
 All re4_tweaks settings can be configured in a separate mod-specific "INI override" file, allowing mod authors to override any of the users settings.
 
