@@ -1,7 +1,5 @@
 re4_tweaks adds some new enhancements to RE4 that can help with mod development, such as extended file formats, and new command-line parameter support.
 
-(note: most of these features are currently only available in the separate [trainer branch](https://github.com/nipkownix/re4_tweaks/pull/312))
-
 ## Mod Expansion
 The "Mod Expansion" extends certain file formats used by the game to include extra features, such as model scaling & enemy speed changes.
 
@@ -78,7 +76,7 @@ The game only seems to partly load in models during the actual "Loading.." scree
 
 Unfortunately this can cause framerate hitches in the game if many newly-seen models become visible at the same moment, this doesn't really ever happen in the vanilla game (besides maybe 1 occurrence), but some modders have ran into this issue many times already.
 
-Fortunately we've been able to create a `PrecacheModels` option in re4_tweaks, which can just force the game to treat all models on the stage as being visible on-screen, for just a few ticks after the level loads in (then the precaching will be disabled) - this seems to help fix the stutter problem with no known drawbacks from it.
+Fortunately we've been able to create a `PrecacheModels` option in re4_tweaks, which can just force the game to treat all models on the stage as being visible on-screen for just a few ticks after the level loads in (then the precaching will be disabled) - this seems to help fix the stutter problem with no known drawbacks from it.
 
 - To enable simply set `PrecacheModels = true` in the re4_tweaks INI, or add that to your INI override file inside the `[FRAME RATE]` section.
 
@@ -94,3 +92,13 @@ Any settings in your override-INI will always override the users saved INI file,
 
 In case of user troubles with your mod, the `dinput8.log` file can be used to verify whether your override file has been loaded in for the user, eg. you should see a line such as:
 >Reading settings from: "C:\Program Files (x86)\Steam\steamapps\common\Resident Evil 4\Bin32\re4_tweaks\setting_overrides\MyCoolMod.ini"
+
+## `roominfo` data
+
+re4_tweaks includes improved `roominfo` data inside our DLL (thanks to Zatarita for creating it!) - which fixes broken data & gives the rooms more descriptive names on the debug "area jump" page (also gets used by our trainers custom "area jump" tool too)
+
+This data would normally read by the game from the `debug\roominfo.dat` file, but the default roominfo.dat data included with UHD is broken and doesn't allow the tools to work properly, so instead this file is ignored & our improved data will always override it.
+
+However if you need to modify the roominfo data for any reason, you can instead write it into `debug\roominfo_new.dat`, and that should allow both the tool menu & the trainer "area jump" tools to make use of the new data.
+
+(for modding feel free to make use of our roominfo.dat as a base, instead of the broken UHD version: https://github.com/nipkownix/re4_tweaks/blob/master/dllmain/roomInfo.cpp)
