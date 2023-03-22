@@ -76,7 +76,7 @@ The game only seems to partly load in models during the actual "Loading.." scree
 
 Unfortunately this can cause framerate hitches in the game if many newly-seen models become visible at the same moment, this doesn't really ever happen in the vanilla game (besides maybe 1 occurrence), but some modders have ran into this issue many times already.
 
-Fortunately we've been able to create a `PrecacheModels` option in re4_tweaks, which can just force the game to treat all models on the stage as being visible on-screen for just a few ticks after the level loads in (then the precaching will be disabled) - this seems to help fix the stutter problem with no known drawbacks from it.
+To work around this re4_tweaks includes a new `PrecacheModels` option, which can just force the game to treat all models on the stage as being visible on-screen for just a few ticks after the level loads in (then the precaching will be disabled) - this seems to help fix the stutter problem with no known drawbacks from it.
 
 - To enable simply set `PrecacheModels = true` in the re4_tweaks INI, or add that to your INI override file inside the `[FRAME RATE]` section.
 
